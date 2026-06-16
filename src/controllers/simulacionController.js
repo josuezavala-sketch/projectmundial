@@ -3,7 +3,7 @@
  * Maneja la lógica de simulación del torneo y cálculos de clasificación
  */
 
-import { partidos, equipos, grupos } from "../data/index.js";
+import { partidos, equipos, grupos, resetData } from "../data/index.js";
 
 /**
  * POST /simular-fase-grupos
@@ -71,6 +71,11 @@ export function obtenerTablasposiciones(req, res) {
       const estadisticas = equiposGrupo.map(equipoId => {
         const equipo = equipos.find(e => e.id === equipoId);
         
+        if (!equipo) {
+          console.error(`Equipo no encontrado: ${equipoId}`);
+          return null;
+        }
+        
         return {
           equipoId: equipoId,
           equipoNombre: equipo.nombre,
@@ -84,7 +89,7 @@ export function obtenerTablasposiciones(req, res) {
           DG: 0, // Diferencia de Goles
           Pts: 0 // Puntos (3 por PG, 1 por PE)
         };
-      });
+      }).filter(e => e !== null);
 
       // Obtener partidos del grupo jugados
       const partidosGrupo = partidos.filter(p => p.grupo === grupo.id && p.estado === "jugado");
@@ -93,6 +98,11 @@ export function obtenerTablasposiciones(req, res) {
       partidosGrupo.forEach(partido => {
         const localStats = estadisticas.find(e => e.equipoId === partido.equipoLocal);
         const visitanteStats = estadisticas.find(e => e.equipoId === partido.equipoVisitante);
+
+        if (!localStats || !visitanteStats) {
+          console.warn(`Equipo no encontrado en estadísticas para partido: ${partido.equipoLocal} vs ${partido.equipoVisitante}`);
+          return;
+        }
 
         // Actualizar Partidos Jugados
         localStats.PJ++;
@@ -181,6 +191,11 @@ export function obtenerClasificadosRonda32(req, res) {
       const estadisticas = equiposGrupo.map(equipoId => {
         const equipo = equipos.find(e => e.id === equipoId);
 
+        if (!equipo) {
+          console.error(`Equipo no encontrado: ${equipoId}`);
+          return null;
+        }
+
         return {
           equipoId: equipoId,
           equipoNombre: equipo.nombre,
@@ -195,7 +210,7 @@ export function obtenerClasificadosRonda32(req, res) {
           DG: 0,
           Pts: 0
         };
-      });
+      }).filter(e => e !== null);
 
       // Calcular estadísticas del grupo
       const partidosGrupo = partidos.filter(p => p.grupo === grupo.id && p.estado === "jugado");
@@ -203,6 +218,11 @@ export function obtenerClasificadosRonda32(req, res) {
       partidosGrupo.forEach(partido => {
         const localStats = estadisticas.find(e => e.equipoId === partido.equipoLocal);
         const visitanteStats = estadisticas.find(e => e.equipoId === partido.equipoVisitante);
+
+        if (!localStats || !visitanteStats) {
+          console.warn(`Equipo no encontrado en estadísticas para partido: ${partido.equipoLocal} vs ${partido.equipoVisitante}`);
+          return;
+        }
 
         localStats.PJ++;
         visitanteStats.PJ++;
@@ -290,6 +310,30 @@ export function obtenerClasificadosRonda32(req, res) {
     res.status(500).json({
       success: false,
       message: "Error al obtener clasificados a Ronda de 32",
+      error: error.message
+    });
+  }
+}
+
+/**
+ * POST /reset-simulacion
+ * Resetea todos los datos de simulación al estado inicial
+ */
+export function resetSimulacion(req, res) {
+  try {
+    resetData();
+    res.json({
+      success: true,
+      message: "Simulación reseteada correctamente",
+      data: {
+        partidosPendientes: partidos.filter(p => p.estado === "pendiente").length,
+        partidosJugados: partidos.filter(p => p.estado === "jugado").length
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error al resetear la simulación",
       error: error.message
     });
   }

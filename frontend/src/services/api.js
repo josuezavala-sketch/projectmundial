@@ -105,5 +105,12 @@ export const apiService = {
   async getClasificadosRonda32() {
     const response = await fetch(`${API_URL}/clasificados-ronda-32`);
     return response.json();
+  },
+
+  async resetSimulacion() {
+    const response = await fetch(`${API_URL}/reset-simulacion`, {
+      method: 'POST'
+    });
+    return response.json();
   }
 };
