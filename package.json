@@ -1,0 +1,36 @@
+{
+  "name": "mundial-2026-simulator",
+  "version": "1.0.0",
+  "description": "API para simular el torneo del Mundial 2026",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev:backend": "cross-env PORT=3001 node --watch src/app.js",
+    "dev:frontend": "cross-env VITE_API_URL=http://localhost:3001 npm --prefix frontend run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:nodemon": "nodemon src/app.js",
+    "start:backend": "npm run dev:backend",
+    "start:frontend": "npm run dev:frontend",
+    "start:all": "npm run dev",
+    "serve": "npm run dev"
+  },
+  "keywords": [
+    "mundial",
+    "2026",
+    "football",
+    "simulator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "nodemon": "^3.0.1"
+  }
+}

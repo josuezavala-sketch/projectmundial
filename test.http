@@ -1,0 +1,102 @@
+### ================================================
+### SIMULADOR MUNDIAL 2026 - PRUEBAS HTTP
+### ================================================
+### Instala la extensión REST Client en VS Code
+### Luego haz clic en "Send Request" sobre cada endpoint
+
+### ================================================
+### 1. EQUIPOS - CRUD Básico
+### ================================================
+
+### GET - Obtener todos los equipos (48 total)
+GET http://localhost:3000/equipos
+
+### POST - Crear nuevo equipo (ejemplo)
+POST http://localhost:3000/equipos
+Content-Type: application/json
+
+{
+  "nombre": "Fiji",
+  "grupo": "M",
+  "pais": "Fiji",
+  "confederacion": "OFC"
+}
+
+### PUT - Actualizar equipo (ejemplo: actualizar equipo ID 1)
+PUT http://localhost:3000/equipos/1
+Content-Type: application/json
+
+{
+  "nombre": "Uruguay (actualizado)"
+}
+
+### DELETE - Eliminar equipo (ejemplo: eliminar equipo ID 49 si existe)
+DELETE http://localhost:3000/equipos/49
+
+### ================================================
+### 2. GRUPOS - Visualización y Configuración
+### ================================================
+
+### GET - Obtener todos los grupos (12 total)
+GET http://localhost:3000/grupos
+
+### GET - Obtener grupo específico (Grupo A)
+GET http://localhost:3000/grupos/A
+
+### GET - Obtener grupo B
+GET http://localhost:3000/grupos/B
+
+### POST - Actualizar configuración de grupo
+POST http://localhost:3000/grupos
+Content-Type: application/json
+
+{
+  "id": "A",
+  "equipos": [1, 2, 3, 4]
+}
+
+### ================================================
+### 3. PARTIDOS - Calendario y Resultados
+### ================================================
+
+### GET - Obtener todos los partidos (72 total)
+GET http://localhost:3000/partidos
+
+### GET - Obtener partidos pendientes
+GET http://localhost:3000/partidos?estado=pendiente
+
+### GET - Obtener partidos jugados
+GET http://localhost:3000/partidos?estado=jugado
+
+### GET - Obtener partido específico (ID 1)
+GET http://localhost:3000/partidos/1
+
+### GET - Obtener partidos del Grupo A (6 partidos)
+GET http://localhost:3000/partidos/grupo/A
+
+### GET - Obtener partidos del Grupo B
+GET http://localhost:3000/partidos/grupo/B
+
+### ================================================
+### 4. SIMULACIÓN - Lógica del Mundial
+### ================================================
+
+### POST - Simular todos los partidos pendientes
+### Genera goles aleatorios (0-4 goles por equipo)
+POST http://localhost:3000/simular-fase-grupos
+
+### GET - Obtener tablas de posiciones de los 12 grupos
+### Calcula: PJ, PG, PE, PP, GF, GC, DG, Puntos
+### Ordena por: Puntos > Diferencia de Goles > Goles a Favor
+GET http://localhost:3000/tablas-posiciones
+
+### GET - Obtener los 32 clasificados a Ronda de 32
+### Incluye: 12 primeros + 12 segundos + 8 mejores terceros
+GET http://localhost:3000/clasificados-ronda-32
+
+### ================================================
+### 5. INFORMACIÓN GENERAL
+### ================================================
+
+### GET - Ver API root con documentación de endpoints
+GET http://localhost:3000/

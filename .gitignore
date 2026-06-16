@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+npm-debug.log
+npm-error.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Variables de entorno
+.env
+.env.local
+
+# Build y logs
+dist/
+build/
+logs/
+*.log
